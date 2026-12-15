@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1812440417274282081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6691346676022692955}
+  - component: {fileID: 6697969410994275974}
+  m_Layer: 0
+  m_Name: Board Input Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6691346676022692955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812440417274282081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6697969410994275974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812440417274282081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fedf01a8c8c564fa57803839ef81de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoardInputController
+  boardCamera: {fileID: 0}
+  hexCellLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  modificationController: {fileID: 0}
+  pointAction: {fileID: -4988994857697631565, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  selectAction: {fileID: -8861603179132576821, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  rotateFirstClockwiseAction: {fileID: -1772560997987638686, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  rotateFirstCounterClockwiseAction: {fileID: -78121782683108386, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  rotateSecondClockwiseAction: {fileID: 8581396979394083947, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  rotateSecondCounterClockwiseAction: {fileID: -3016324540874311822, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  confirmAction: {fileID: 5153724839760606313, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  cancelAction: {fileID: -7999687291627368187, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
+  passAction: {fileID: -7797565733964254464, guid: 4fa29354ad6f42a4aa6b4f1fa90bc12e, type: 3}
