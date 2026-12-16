@@ -15,11 +15,20 @@ public class ChaseState : GuardAIState
     {
         base.Enter();
 
+        repathTimer = 0f;
+
+        context.Rigidbody.constraints =
+            RigidbodyConstraints.FreezePositionY |
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
+
+        context.PathFollower.enabled = true;
+
         Transform player = context.AgentContext.VisiblePlayer;
 
         if (player != null)
         {
-            context.PathFollower.SetDestination(context.AgentContext.VisiblePlayer);
+            context.PathFollower.SetDestination(player);
         }
 
         Debug.Log("Guard is chasing player.");
@@ -29,9 +38,16 @@ public class ChaseState : GuardAIState
     {
         if (context.AgentContext.VisiblePlayer == null)
         {
-            Debug.Log("Chase to Search");
+            Debug.Log("Guard lost sight of player.");
 
-            context.StateMachine.ChangeState(context.SearchState);
+            if (context.GuardType == GuardType.Patrol)
+            {
+                context.StateMachine.ChangeState(context.SearchState);
+            }
+            else
+            {
+                context.StateMachine.ChangeState(context.WatchState);
+            }
 
             return;
         }
@@ -42,20 +58,23 @@ public class ChaseState : GuardAIState
         {
             repathTimer = 0f;
 
-            context.PathFollower.SetDestination(context.AgentContext.VisiblePlayer);
+            context.PathFollower.SetDestination(
+                context.AgentContext.VisiblePlayer
+            );
         }
 
         float distance =
             Vector3.Distance(
                 context.transform.position,
-                context.AgentContext.VisiblePlayer.position);
+                context.AgentContext.VisiblePlayer.position
+            );
 
         if (distance <= 1.25f)
         {
             Debug.Log("Player caught.");
         }
 
-        // Test transition using 1234
+        // Test transitions using number keys.
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             context.StateMachine.ChangeState(context.ChaseState);
@@ -80,5 +99,7 @@ public class ChaseState : GuardAIState
     public override void Exit()
     {
         base.Exit();
+
+        context.PathFollower.ClearDestination();
     }
 }

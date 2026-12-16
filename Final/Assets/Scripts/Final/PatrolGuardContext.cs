@@ -1,44 +1,60 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PathFollower))]
-public class PatrolGuardContext : MonoBehaviour
+public enum GuardType
 {
+    Patrol,
+    Exit
+}
+
+[RequireComponent(typeof(PathFollower))]
+[RequireComponent(typeof(AgentContext))]
+[RequireComponent(typeof(ContextSensor))]
+public class PatrolGuardContext : MonoBehaviour, IIncapacitableGuard
+{
+    [Header("Guard Type")]
+    [SerializeField] private GuardType guardType;
+
     [Header("Patrol Route")]
     [SerializeField] private Transform[] patrolPoints;
+
+    [Header("Watch Settings")]
+    [SerializeField] private float rotationSpeed = 180f;
+    [SerializeField] private float watchDuration = 2f;
 
     public GuardAIStateMachine StateMachine { get; private set; }
 
     public PatrolState PatrolState { get; private set; }
+    public WatchState WatchState { get; private set; }
     public ChaseState ChaseState { get; private set; }
     public SearchState SearchState { get; private set; }
     public IncapacitatedState IncapacitatedState { get; private set; }
 
     public PathFollower PathFollower { get; private set; }
-
-    public Transform[] PatrolPoints
-    {
-        get { return patrolPoints; }
-    }
-
     public AgentContext AgentContext { get; private set; }
+    public ContextSensor ContextSensor { get; private set; }
+    public Rigidbody Rigidbody { get; private set; }
 
-    public bool IsIncapacitated
-    {
-        get
-        {
-            return StateMachine.CurrentState == IncapacitatedState;
-        }
-    }
+    public GuardType GuardType => guardType;
 
+    public Transform[] PatrolPoints => patrolPoints;
+
+    public float RotationSpeed => rotationSpeed;
+    public float WatchDuration => watchDuration;
+
+    public bool IsIncapacitated =>
+        StateMachine.CurrentState == IncapacitatedState;
 
     private void Awake()
     {
         PathFollower = GetComponent<PathFollower>();
         AgentContext = GetComponent<AgentContext>();
+        ContextSensor = GetComponent<ContextSensor>();
+        Rigidbody = GetComponent<Rigidbody>();
 
         StateMachine = new GuardAIStateMachine();
 
         PatrolState = new PatrolState(this);
+        WatchState = new WatchState(this);
         ChaseState = new ChaseState(this);
         SearchState = new SearchState(this);
         IncapacitatedState = new IncapacitatedState(this);
@@ -46,12 +62,27 @@ public class PatrolGuardContext : MonoBehaviour
 
     private void Start()
     {
-        StateMachine.ChangeState(PatrolState);
+        if (guardType == GuardType.Patrol)
+        {
+            StateMachine.ChangeState(PatrolState);
+        }
+        else
+        {
+            StateMachine.ChangeState(WatchState);
+        }
     }
 
     private void Update()
     {
         StateMachine.CurrentState?.Execute();
+    }
+
+    private void FixedUpdate()
+    {
+        if (StateMachine.CurrentState == WatchState)
+        {
+            WatchState.FixedExecute();
+        }
     }
 
     public void Incapacitate()
@@ -63,5 +94,4 @@ public class PatrolGuardContext : MonoBehaviour
 
         StateMachine.ChangeState(IncapacitatedState);
     }
-
 }
