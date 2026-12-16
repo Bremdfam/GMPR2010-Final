@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8546401210822808660}
   - component: {fileID: 4698715711978134513}
   - component: {fileID: 7408920850835975995}
+  - component: {fileID: 3307249002009640739}
   m_Layer: 7
   m_Name: Floor_Tile
   m_TagString: Untagged
@@ -90,3 +91,23 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3307249002009640739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9066091512600694510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a1afa6c5981334493fa3482d27d208, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridNode
+  coordinate: {x: 0, y: 0}
+  isWalkable: 1
+  GCost: 0
+  HCost: 0
+  FCost: 0
+  IsOpen: 0
+  IsClosed: 0
+  Parent: {fileID: 0}
