@@ -31,22 +31,20 @@ public class ChaseState : GuardAIState
             context.PathFollower.SetDestination(player);
         }
 
-        Debug.Log("Guard is chasing player.");
     }
 
     public override void Execute()
     {
         if (context.AgentContext.VisiblePlayer == null)
         {
-            Debug.Log("Guard lost sight of player.");
 
             if (context.GuardType == GuardType.Patrol)
             {
-                context.StateMachine.ChangeState(context.SearchState);
+                context.StateMachine.ChangeState(context.PatrolState);
             }
             else
             {
-                context.StateMachine.ChangeState(context.WatchState);
+                context.StateMachine.ChangeState(context.ReturnState);
             }
 
             return;
@@ -82,7 +80,7 @@ public class ChaseState : GuardAIState
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            context.StateMachine.ChangeState(context.SearchState);
+            // context.StateMachine.ChangeState(context.SearchState);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3))

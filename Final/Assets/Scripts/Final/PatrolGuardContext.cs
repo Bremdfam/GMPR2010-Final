@@ -9,13 +9,16 @@ public enum GuardType
 [RequireComponent(typeof(PathFollower))]
 [RequireComponent(typeof(AgentContext))]
 [RequireComponent(typeof(ContextSensor))]
-public class PatrolGuardContext : MonoBehaviour, IIncapacitableGuard
+public class PatrolGuardContext : MonoBehaviour
 {
     [Header("Guard Type")]
     [SerializeField] private GuardType guardType;
 
     [Header("Patrol Route")]
     [SerializeField] private Transform[] patrolPoints;
+
+    [Header("Exit Guard")]
+    [SerializeField] private Transform guardPost;
 
     [Header("Watch Settings")]
     [SerializeField] private float rotationSpeed = 180f;
@@ -26,6 +29,7 @@ public class PatrolGuardContext : MonoBehaviour, IIncapacitableGuard
     public PatrolState PatrolState { get; private set; }
     public WatchState WatchState { get; private set; }
     public ChaseState ChaseState { get; private set; }
+    public ReturnState ReturnState { get; private set; }
     public SearchState SearchState { get; private set; }
     public IncapacitatedState IncapacitatedState { get; private set; }
 
@@ -37,6 +41,8 @@ public class PatrolGuardContext : MonoBehaviour, IIncapacitableGuard
     public GuardType GuardType => guardType;
 
     public Transform[] PatrolPoints => patrolPoints;
+
+    public Transform GuardPost => guardPost;
 
     public float RotationSpeed => rotationSpeed;
     public float WatchDuration => watchDuration;
@@ -56,6 +62,7 @@ public class PatrolGuardContext : MonoBehaviour, IIncapacitableGuard
         PatrolState = new PatrolState(this);
         WatchState = new WatchState(this);
         ChaseState = new ChaseState(this);
+        ReturnState = new ReturnState(this);
         SearchState = new SearchState(this);
         IncapacitatedState = new IncapacitatedState(this);
     }
