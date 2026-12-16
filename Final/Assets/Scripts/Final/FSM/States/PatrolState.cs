@@ -28,6 +28,15 @@ public class PatrolState : GuardAIState
 
     public override void Execute()
     {
+        if (context.AgentContext.VisiblePlayer != null)
+        {
+            Debug.Log("Patrol to Chase");
+
+            context.StateMachine.ChangeState(context.ChaseState);
+
+            return;
+        }
+
         if (context.PatrolPoints.Length == 0)
         {
             return;

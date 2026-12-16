@@ -5,6 +5,7 @@ public class ContextSensor : MonoBehaviour
 {
     #region Inspector Variables
 
+    [Header("Movement Detection")]
     [SerializeField]
     private float detectionDistance = 0.75f;
 
@@ -16,6 +17,26 @@ public class ContextSensor : MonoBehaviour
 
     [SerializeField]
     private LayerMask blockingMask;
+
+    #endregion
+
+    #region Vision Settings
+
+    [Header("Vision")]
+    [SerializeField]
+    private float visionRadius = 8f;
+
+    [SerializeField]
+    private float eyeHeight = 1f;
+
+    [SerializeField]
+    private float fieldOfView = 90f;
+
+    [SerializeField]
+    private LayerMask playerMask;
+
+    [SerializeField]
+    private LayerMask visionBlockMask;
 
     #endregion
 
@@ -49,6 +70,8 @@ public class ContextSensor : MonoBehaviour
         AddDirectionIfAvailable(transform.right);
         AddDirectionIfAvailable(-transform.forward);
         AddDirectionIfAvailable(-transform.right);
+
+        DetectPlayer();
     }
 
     #endregion
@@ -75,6 +98,99 @@ public class ContextSensor : MonoBehaviour
     {
         Vector3 origin = transform.position + Vector3.up * sensorHeight;
         return !Physics.SphereCast(origin, sensorRadius, direction.normalized, out RaycastHit hit, detectionDistance, blockingMask, QueryTriggerInteraction.Collide);
+    }
+
+    private void DetectPlayer()
+    {
+        context.VisiblePlayer = null;
+
+        Collider[] colliders =
+            Physics.OverlapSphere(
+                transform.position,
+                visionRadius,
+                playerMask);
+
+        foreach (Collider collider in colliders)
+        {
+            Transform player = collider.transform.root;
+
+            if (!IsInsideFieldOfView(player))
+            {
+                continue;
+            }
+
+            if (!HasLineOfSight(player))
+            {
+                continue;
+            }
+
+            context.VisiblePlayer = player;
+            return;
+        }
+    }
+
+    private bool HasLineOfSight(Transform target)
+    {
+        Vector3 origin = transform.position + Vector3.up * eyeHeight;
+
+        Vector3 targetPosition = target.position + Vector3.up * eyeHeight;
+
+        Vector3 direction = targetPosition - origin;
+
+        float distance = direction.magnitude;
+
+        return !Physics.Raycast(
+            origin,
+            direction.normalized,
+            distance,
+            visionBlockMask);
+    }
+
+    private bool IsInsideFieldOfView(
+    Transform player)
+    {
+        Vector3 directionToPlayer =
+            player.position - transform.position;
+
+        float angle =
+            Vector3.Angle(
+                transform.forward,
+                directionToPlayer);
+
+        return angle <= fieldOfView * 0.5f;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            visionRadius);
+
+        Vector3 leftBoundary =
+            Quaternion.Euler(
+                0,
+                -fieldOfView * 0.5f,
+                0)
+            * transform.forward;
+
+        Vector3 rightBoundary =
+            Quaternion.Euler(
+                0,
+                fieldOfView * 0.5f,
+                0)
+            * transform.forward;
+
+        Gizmos.color = Color.cyan;
+
+        Gizmos.DrawRay(
+            transform.position,
+            leftBoundary * visionRadius);
+
+        Gizmos.DrawRay(
+            transform.position,
+            rightBoundary * visionRadius);
     }
 
     #endregion

@@ -11,6 +11,7 @@ public class AgentContext : MonoBehaviour
     public List<GridNode> CurrentPath = new List<GridNode>();
     public int CurrentPathIndex;
     public GridNode PreviousGoalNode;
+    public Transform VisiblePlayer;
 
     #endregion
 

@@ -14,16 +14,19 @@ public class PatrolGuardContext : MonoBehaviour
     public IncapacitatedState IncapacitatedState { get; private set; }
 
     public PathFollower PathFollower { get; private set; }
-
+    
     public Transform[] PatrolPoints
     {
         get { return patrolPoints; }
     }
 
+    public AgentContext AgentContext { get; private set; }
+
 
     private void Awake()
     {
         PathFollower = GetComponent<PathFollower>();
+        AgentContext = GetComponent<AgentContext>();
 
         StateMachine = new GuardAIStateMachine();
 
