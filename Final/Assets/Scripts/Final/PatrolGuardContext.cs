@@ -14,13 +14,21 @@ public class PatrolGuardContext : MonoBehaviour
     public IncapacitatedState IncapacitatedState { get; private set; }
 
     public PathFollower PathFollower { get; private set; }
-    
+
     public Transform[] PatrolPoints
     {
         get { return patrolPoints; }
     }
 
     public AgentContext AgentContext { get; private set; }
+
+    public bool IsIncapacitated
+    {
+        get
+        {
+            return StateMachine.CurrentState == IncapacitatedState;
+        }
+    }
 
 
     private void Awake()
@@ -44,6 +52,16 @@ public class PatrolGuardContext : MonoBehaviour
     private void Update()
     {
         StateMachine.CurrentState?.Execute();
+    }
+
+    public void Incapacitate()
+    {
+        if (IsIncapacitated)
+        {
+            return;
+        }
+
+        StateMachine.ChangeState(IncapacitatedState);
     }
 
 }

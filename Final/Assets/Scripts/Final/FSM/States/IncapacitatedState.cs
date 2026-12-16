@@ -8,6 +8,33 @@ public class IncapacitatedState : GuardAIState
     {
     }
 
+    public override void Enter()
+    {
+        base.Enter();
+
+        context.PathFollower.ClearDestination();
+
+        context.PathFollower.enabled = false;
+
+        ContextSensor sensor = context.GetComponent<ContextSensor>();
+
+        if (sensor != null)
+        {
+            sensor.enabled = false;
+        }
+
+        context.AgentContext.VisiblePlayer = null;
+        
+        Rigidbody rb = context.GetComponent<Rigidbody>();
+
+        if (rb != null)
+        {
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+        }
+
+        Debug.Log("Guard has been incapacitated.");
+    }
+
     public override void Execute()
     {
         Debug.Log("Guard is incapacitated.");
