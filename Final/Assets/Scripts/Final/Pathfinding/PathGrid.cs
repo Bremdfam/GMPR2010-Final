@@ -21,10 +21,10 @@ public class PathGrid : MonoBehaviour
     private Transform gridOrigin;
 
     [SerializeField]
-    private Transform humanTransform;
+    private Transform startTransform;
 
     [SerializeField]
-    private Transform chestTransform;
+    private Transform goalTransform;
 
     [SerializeField]
     private LayerMask obstacleMask;
@@ -49,7 +49,7 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return humanTransform == null ? null : WorldToNode(humanTransform.position);
+            return startTransform == null ? null : WorldToNode(startTransform.position);
         }
     }
 
@@ -57,7 +57,7 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return chestTransform == null ? null : WorldToNode(chestTransform.position);
+            return goalTransform == null ? null : WorldToNode(goalTransform.position);
         }
     }
 
@@ -161,7 +161,7 @@ public class PathGrid : MonoBehaviour
     /// <summary>
     /// Runs A* from the Human to the Chest and returns the generated path.
     /// </summary>
-    public List<GridNode> RunSearch()
+    public List<GridNode> RunSearch(GridNode startNode, GridNode goalNode)
     {
         if (pathfinder == null)
         {
@@ -169,7 +169,8 @@ public class PathGrid : MonoBehaviour
             return currentPath;
         }
 
-        currentPath = pathfinder.FindPath(this, StartNode, GoalNode);
+        currentPath = pathfinder.FindPath(this, startNode, goalNode);
+
         return currentPath;
     }
 

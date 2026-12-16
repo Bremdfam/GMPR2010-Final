@@ -1,16 +1,30 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PathFollower))]
 public class PatrolGuardContext : MonoBehaviour
 {
+    [Header("Patrol Route")]
+    [SerializeField] private Transform[] patrolPoints;
+
     public GuardAIStateMachine StateMachine { get; private set; }
 
-    public PatrolState PatrolState;
-    public ChaseState ChaseState;
-    public SearchState SearchState;
-    public IncapacitatedState IncapacitatedState;
+    public PatrolState PatrolState { get; private set; }
+    public ChaseState ChaseState { get; private set; }
+    public SearchState SearchState { get; private set; }
+    public IncapacitatedState IncapacitatedState { get; private set; }
+
+    public PathFollower PathFollower { get; private set; }
+
+    public Transform[] PatrolPoints
+    {
+        get { return patrolPoints; }
+    }
+
 
     private void Awake()
     {
+        PathFollower = GetComponent<PathFollower>();
+
         StateMachine = new GuardAIStateMachine();
 
         PatrolState = new PatrolState(this);
@@ -28,4 +42,5 @@ public class PatrolGuardContext : MonoBehaviour
     {
         StateMachine.CurrentState?.Execute();
     }
+
 }
