@@ -16,9 +16,7 @@ public class ReturnState : GuardAIState
 
         if (context.GuardPost == null)
         {
-            Debug.LogWarning("ExitGuard has no assigned post.");
-
-            context.StateMachine.ChangeState(context.WatchState);
+            ReturnToDefaultState();
             return;
         }
 
@@ -30,16 +28,17 @@ public class ReturnState : GuardAIState
         context.PathFollower.enabled = true;
 
         context.PathFollower.SetDestination(context.GuardPost);
-
-        Debug.Log("ExitGuard returning to post.");
     }
 
     public override void Execute()
     {
-        if (context.AgentContext.VisiblePlayer != null)
+        if (context.GuardType == GuardType.Exit)
         {
-            context.StateMachine.ChangeState(context.ChaseState);
-            return;
+            if (context.AgentContext.VisiblePlayer != null)
+            {
+                context.StateMachine.ChangeState(context.ChaseState);
+                return;
+            }
         }
 
         if (context.GuardPost == null)
@@ -47,8 +46,7 @@ public class ReturnState : GuardAIState
             return;
         }
 
-        Vector3 directionToPost =
-            context.GuardPost.position - context.transform.position;
+        Vector3 directionToPost = context.GuardPost.position - context.transform.position;
 
         directionToPost.y = 0f;
 
@@ -56,9 +54,19 @@ public class ReturnState : GuardAIState
 
         if (distance <= postReachedDistance)
         {
-            Debug.Log("ExitGuard returned to post.");
+            ReturnToDefaultState();
+        }
+    }
 
+    private void ReturnToDefaultState()
+    {
+        if (context.GuardType == GuardType.Exit)
+        {
             context.StateMachine.ChangeState(context.WatchState);
+        }
+        else if (context.GuardType == GuardType.Medic)
+        {
+            context.StateMachine.ChangeState(context.MedicIdleState);
         }
     }
 
